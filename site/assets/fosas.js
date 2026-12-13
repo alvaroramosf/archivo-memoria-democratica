@@ -105,6 +105,8 @@
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === `panel-${tabName}`);
     });
+    const mobBtn = $("#btn-mobile-filters");
+    if (mobBtn) mobBtn.style.display = tabName === "mapa" ? "" : "none";
     if (tabName === "mapa" && state.map) {
       setTimeout(() => state.map.invalidateSize(), 60);
     }
@@ -387,6 +389,7 @@
       el.addEventListener("click", () => {
         const gid = el.dataset.gid;
         const g = state.gravesById.get(gid);
+        $(".sidebar")?.classList.remove("mobile-open");
         if (g && g.lat != null && g.lon != null) {
           state.map.setView([g.lat, g.lon], Math.max(state.map.getZoom(), 13));
         }
@@ -981,7 +984,16 @@
       applyGraveFilters(false);
       state.map.setView([40.2, -3.7], 6);
     });
-    $("#f-fit").addEventListener("click", () => renderGraveMarkers(true));
+    $("#f-fit").addEventListener("click", () => {
+      $(".sidebar")?.classList.remove("mobile-open");
+      renderGraveMarkers(true);
+    });
+    $("#btn-mobile-filters")?.addEventListener("click", () => {
+      $(".sidebar")?.classList.toggle("mobile-open");
+    });
+    $("#btn-mobile-close-filters")?.addEventListener("click", () => {
+      $(".sidebar")?.classList.remove("mobile-open");
+    });
     $("#drawer-close").addEventListener("click", closeDrawer);
 
     $("#v-query").addEventListener("input", debounce(applyVictimFilters, 180));

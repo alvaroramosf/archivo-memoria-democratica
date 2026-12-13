@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="assets/styles.css">
   <script src="config.js"></script>
 </head>
-<body>
+<body class="app-page">
   <div class="archive-banner">
-    <span><strong>Archivo de preservación (no oficial)</strong> — Fuente: Ministerio de Política Territorial y Memoria Democrática (MPTMD).</span>
-    <span class="pill-date">Captura: 2026-12-12</span>
+    <span><strong>Archivo de preservación (no oficial)</strong><span class="banner-extra"> — Fuente: Ministerio de Política Territorial y Memoria Democrática (MPTMD).</span></span>
+    <span class="pill-date">2026-12-12</span>
   </div>
 
   <header class="site-header">
@@ -42,6 +42,7 @@
         </button>
       </div>
       <div class="muted" style="font-size:12.5px;" id="status-msg">Cargando índice de fosas…</div>
+      <button class="btn btn-sm mobile-only" id="btn-mobile-filters">Filtros y lista</button>
     </div>
 
     <!-- ================= TAB 1: MAPA DE FOSAS ================= -->
@@ -80,9 +81,10 @@
               <label><input type="checkbox" id="f-int"> Intervenciones</label>
               <label><input type="checkbox" id="f-mp" checked> Lugares Memoria</label>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <button class="btn btn-sm" id="f-reset">Limpiar filtros</button>
               <button class="btn btn-sm" id="f-fit">Ajustar mapa</button>
+              <button class="btn btn-sm btn-primary mobile-only" id="btn-mobile-close-filters">Ver mapa</button>
             </div>
           </div>
 
