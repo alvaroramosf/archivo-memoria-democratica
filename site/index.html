@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivo Digital de Memoria Democrática — Preservación</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="archive-banner">
+    <span><strong>Archivo de preservación académica (no oficial)</strong> — Copia estática de datos públicos del Ministerio de Política Territorial y Memoria Democrática (Ley 37/2007 RISP).</span>
+    <span class="pill-date">Captura: 2026-12-12</span>
+  </div>
+
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">M</span>
+      <span>Archivo Digital de Memoria Democrática</span>
+    </a>
+    <nav class="site-nav">
+      <a class="nav-link active" href="index.html">Inicio</a>
+      <a class="nav-link" href="fosas.html">Mapa de Fosas y Víctimas</a>
+      <a class="nav-link" href="cuelgamuros.html">Valle de Cuelgamuros</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-kicker">Preservación documental · Gemelo digital estático</div>
+      <h1>Archivo navegable del Mapa Estatal de Fosas y el Valle de Cuelgamuros</h1>
+      <p class="lead">
+        Copia de preservación íntegra y consultable sin servidor de los portales públicos de Memoria Democrática del Estado español, capturada el <strong>12 de diciembre de 2026</strong> con verificación criptográfica SHA-256.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="portal-grid">
+      <article class="portal-card">
+        <div>
+          <span class="tag">Base de datos interactiva</span>
+          <h2>Mapa Estatal de Fosas y Censo de Víctimas</h2>
+          <p>
+            Visor cartográfico interactivo con todas las fosas comunes geolocalizadas, buscador instantáneo de víctimas documentadas, intervenciones arqueológicas, documentos PDF, fotografías, audiovisuales y Lugares de Memoria Democrática.
+          </p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-val" id="stat-graves">6.188</span>
+              <span class="stat-lbl">Fosas comunes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-victims">71.136</span>
+              <span class="stat-lbl">Víctimas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-mp">54</span>
+              <span class="stat-lbl">Lugares de Memoria</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="fosas.html">Abrir Mapa de Fosas</a>
+          <a class="btn" href="fosas.html#victimas">Buscador de Víctimas</a>
+        </div>
+      </article>
+
+      <article class="portal-card">
+        <div>
+          <span class="tag navy">Archivo web WACZ</span>
+          <h2>Valle de Cuelgamuros</h2>
+          <p>
+            Réplica fiel y navegable de <code>elvalledecuelgamuros.gob.es</code> (español e inglés) empaquetada en formato estándar WACZ y reproducida directamente en el navegador mediante ReplayWeb.page, junto a los documentos PDF oficiales y el catálogo de vídeos archivados.
+          </p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-val">256</span>
+              <span class="stat-lbl">Páginas WACZ</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-pdfs">4</span>
+              <span class="stat-lbl">PDFs oficiales</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-videos">286</span>
+              <span class="stat-lbl">Vídeos archivados</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="cuelgamuros.html">Explorar web archivada</a>
+          <a class="btn" href="cuelgamuros.html#documentos">PDFs y Vídeos</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Fuente y atribución</h3>
+        <p>
+          Los datos y contenidos archivados proceden de los portales públicos del <strong>Ministerio de Política Territorial y Memoria Democrática</strong> (<code>mptmd.gob.es</code> y <code>elvalledecuelgamuros.gob.es</code>), capturados el 12 de diciembre de 2026 al amparo de la Ley 37/2007 sobre reutilización de la información del sector público.
+        </p>
+      </div>
+      <div class="info-box">
+        <h3>Integridad y preservación</h3>
+        <ul>
+          <li>Volcado íntegro de las 11 tablas de Dédalo + exports en SQLite, CSV (UTF-8) y GeoJSON.</li>
+          <li>Archivo web estándar WACZ (ISO 28500 / WARC) de <code>elvalledecuelgamuros.gob.es</code>.</li>
+          <li>Manifiestos con hashes SHA-256 de cada tabla, documento, imagen y archivo WACZ.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Arquitectura 100 % estática</h3>
+        <p>
+          Esta web no requiere base de datos ni servidor de aplicaciones: funciona en GitHub Pages, cualquier servidor estático (Nginx/Caddy) o en local. Las rutas de adjuntos multimedia se configuran en un único archivo (<code>config.js</code>).
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Archivo de preservación académica e investigación histórica. Este sitio no es una web oficial del Gobierno de España.
+    </div>
+  </footer>
+
+  <script>
+    fetch("data/meta.json")
+      .then(r => r.json())
+      .then(m => {
+        const fmt = n => Number(n).toLocaleString("es-ES");
+        if (m.mapa_fosas) {
+          document.getElementById("stat-graves").textContent = fmt(m.mapa_fosas.graves_total);
+          document.getElementById("stat-victims").textContent = fmt(m.mapa_fosas.victims_total);
+          document.getElementById("stat-mp").textContent = fmt(m.mapa_fosas.memory_places_total);
+        }
+        if (m.cuelgamuros) {
+          document.getElementById("stat-pdfs").textContent = fmt(m.cuelgamuros.pdfs_count);
+          document.getElementById("stat-videos").textContent = fmt(m.cuelgamuros.videos_count);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

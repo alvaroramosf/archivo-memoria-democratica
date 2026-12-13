@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valle de Cuelgamuros — Archivo Web Navegable (WACZ)</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="config.js"></script>
+  <script src="assets/replay/ui.js"></script>
+</head>
+<body>
+  <div class="archive-banner">
+    <span><strong>Archivo de preservación (no oficial)</strong> — Réplica WACZ de <code>elvalledecuelgamuros.gob.es</code> (MPTMD).</span>
+    <span class="pill-date">Captura: 2026-12-12</span>
+  </div>
+
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">M</span>
+      <span>Archivo Digital de Memoria Democrática</span>
+    </a>
+    <nav class="site-nav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="fosas.html">Mapa de Fosas y Víctimas</a>
+      <a class="nav-link active" href="cuelgamuros.html">Valle de Cuelgamuros</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <div class="app-subbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="web" role="tab">
+          Web archivada (WACZ) <span class="tab-count">256 págs.</span>
+        </button>
+        <button class="tab-btn" data-tab="documentos" role="tab">
+          PDFs oficiales <span class="tab-count" id="cnt-pdfs">4</span>
+        </button>
+        <button class="tab-btn" data-tab="videos" role="tab">
+          Catálogo de vídeos <span class="tab-count" id="cnt-videos">286</span>
+        </button>
+      </div>
+      <div class="muted" style="font-size:12.5px;" id="cuelg-status">Archivo WACZ listo (42 MB)</div>
+    </div>
+
+    <!-- ================= TAB 1: REPLAYWEB.PAGE ================= -->
+    <section class="view-panel active" id="panel-web">
+      <div class="replay-wrap">
+        <div class="replay-toolbar">
+          <span class="muted" style="font-weight:600;">Accesos rápidos:</span>
+          <button class="btn btn-sm rwp-jump" data-url="https://elvalledecuelgamuros.gob.es/es">Portada (ES)</button>
+          <button class="btn btn-sm rwp-jump" data-url="https://elvalledecuelgamuros.gob.es/en">English (EN)</button>
+          <button class="btn btn-sm rwp-jump" data-url="https://elvalledecuelgamuros.gob.es/es/mapa-del-sitio">Mapa del sitio</button>
+          <a class="btn btn-sm" id="btn-dl-wacz" href="cuelgamuros/cuelgamuros.wacz" download style="margin-left:auto;">Descargar .wacz (42 MB)</a>
+        </div>
+        <div class="replay-stage" id="replay-stage"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: PDFs OFICIALES ================= -->
+    <section class="view-panel" id="panel-documentos">
+      <div class="table-view">
+        <div class="table-scroll">
+          <div class="container" style="padding:12px 0 40px;">
+            <h2 style="font-family:var(--font-serif); margin:0 0 8px;">Documentos oficiales de mptmd.gob.es</h2>
+            <p class="muted" style="margin:0 0 20px;">
+              PDFs alojados originalmente fuera del dominio <code>elvalledecuelgamuros.gob.es</code> (en <code>mptmd.gob.es</code>) e incorporados a este archivo con verificación SHA-256.
+            </p>
+            <div class="cards-grid" id="pdfs-grid"></div>
+
+            <div class="info-box" style="margin-top:28px;">
+              <h3>Metadatos del archivo web WACZ</h3>
+              <p id="wacz-meta" class="mono muted" style="word-break:break-all;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CATÁLOGO DE VÍDEOS ================= -->
+    <section class="view-panel" id="panel-videos">
+      <div class="table-view">
+        <div class="table-toolbar">
+          <input class="input search-wide" id="vid-query" type="search" placeholder="Buscar vídeo por título, canal o plataforma…">
+          <select class="select" id="vid-source" style="width:180px;">
+            <option value="">Todas las fuentes</option>
+          </select>
+          <span class="muted" id="vid-count" style="margin-left:auto; font-size:13px;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Fuente</th>
+                <th>Duración</th>
+                <th>Tamaño</th>
+                <th>Enlaces</th>
+              </tr>
+            </thead>
+            <tbody id="vid-tbody">
+              <tr><td colspan="5" class="empty-state">Cargando catálogo de vídeos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/cuelgamuros.js"></script>
+</body>
+</html>

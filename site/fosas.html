@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa Estatal de Fosas y Censo de Víctimas — Archivo Digital</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="archive-banner">
+    <span><strong>Archivo de preservación (no oficial)</strong> — Fuente: Ministerio de Política Territorial y Memoria Democrática (MPTMD).</span>
+    <span class="pill-date">Captura: 2026-12-12</span>
+  </div>
+
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">M</span>
+      <span>Archivo Digital de Memoria Democrática</span>
+    </a>
+    <nav class="site-nav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link active" href="fosas.html">Mapa de Fosas y Víctimas</a>
+      <a class="nav-link" href="cuelgamuros.html">Valle de Cuelgamuros</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <div class="app-subbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="mapa" role="tab">
+          Mapa de Fosas <span class="tab-count" id="cnt-mapa">6.188</span>
+        </button>
+        <button class="tab-btn" data-tab="victimas" role="tab">
+          Censo de Víctimas <span class="tab-count" id="cnt-victimas">71.136</span>
+        </button>
+        <button class="tab-btn" data-tab="lugares" role="tab">
+          Lugares de Memoria <span class="tab-count" id="cnt-lugares">54</span>
+        </button>
+      </div>
+      <div class="muted" style="font-size:12.5px;" id="status-msg">Cargando índice de fosas…</div>
+    </div>
+
+    <!-- ================= TAB 1: MAPA DE FOSAS ================= -->
+    <section class="view-panel active" id="panel-mapa">
+      <div class="map-layout">
+        <aside class="sidebar">
+          <div class="sidebar-filters">
+            <div class="field">
+              <label for="f-query">Buscar fosa, código o municipio</label>
+              <input class="input" id="f-query" type="search" placeholder="Ej. Paterna, 900/2009, Ceuta…">
+            </div>
+            <div class="filter-row-2">
+              <div class="field">
+                <label for="f-community">Comunidad</label>
+                <select class="select" id="f-community">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-province">Provincia</label>
+                <select class="select" id="f-province">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-state">Estado de la fosa</label>
+              <select class="select" id="f-state">
+                <option value="">Todos los estados</option>
+              </select>
+            </div>
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="f-pdf"> Con PDF</label>
+              <label><input type="checkbox" id="f-img"> Con fotos</label>
+              <label><input type="checkbox" id="f-av"> Con vídeo</label>
+              <label><input type="checkbox" id="f-int"> Intervenciones</label>
+              <label><input type="checkbox" id="f-mp" checked> Lugares Memoria</label>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button class="btn btn-sm" id="f-reset">Limpiar filtros</button>
+              <button class="btn btn-sm" id="f-fit">Ajustar mapa</button>
+            </div>
+          </div>
+
+          <div class="sidebar-results-header">
+            <span id="sidebar-count">0 fosas</span>
+            <span class="muted">Haz clic para abrir ficha</span>
+          </div>
+          <div class="sidebar-list" id="sidebar-list"></div>
+        </aside>
+
+        <div class="map-container">
+          <div id="map"></div>
+          <div class="map-legend">
+            <h4>Estado de la fosa</h4>
+            <div class="legend-row"><span class="badge-dot" style="background:#c0392b"></span> No exhumada</div>
+            <div class="legend-row"><span class="badge-dot" style="background:#1d6f5f"></span> Exhumada total / dignificada</div>
+            <div class="legend-row"><span class="badge-dot" style="background:#d97706"></span> Exhumada parcial / prospectada</div>
+            <div class="legend-row"><span class="badge-dot" style="background:#6d4c9c"></span> Trasladada a Cuelgamuros</div>
+            <div class="legend-row"><span class="badge-dot" style="background:#64748b"></span> Desaparecida / desconocida</div>
+            <div class="legend-row"><span class="badge-dot" style="background:#1d3557"></span> Lugar de Memoria (54)</div>
+          </div>
+
+          <!-- Detail drawer -->
+          <div class="drawer" id="detail-drawer" aria-hidden="true">
+            <div class="drawer-header">
+              <div>
+                <div id="drawer-kicker" class="mono muted"></div>
+                <h2 id="drawer-title"></h2>
+                <div id="drawer-badges" class="grave-badges"></div>
+              </div>
+              <button class="drawer-close" id="drawer-close" title="Cerrar ficha">&times;</button>
+            </div>
+            <div class="drawer-body" id="drawer-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: CENSO DE VÍCTIMAS ================= -->
+    <section class="view-panel" id="panel-victimas">
+      <div class="table-view">
+        <div class="table-toolbar">
+          <input class="input search-wide" id="v-query" type="search" placeholder="Buscar por nombre, apellidos, apodo, lugar o profesión…">
+          <select class="select" id="v-gender" style="width:150px;">
+            <option value="">Cualquier sexo</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Mujer">Mujer</option>
+          </select>
+          <label style="font-size:13px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="v-has-grave"> Solo con fosa vinculada
+          </label>
+          <span class="muted" id="v-count" style="margin-left:auto; font-size:13px;"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nombre y apellidos</th>
+                <th>Sexo</th>
+                <th>Nacimiento</th>
+                <th>Fallecimiento</th>
+                <th>Profesión</th>
+                <th>Fosa</th>
+              </tr>
+            </thead>
+            <tbody id="v-tbody">
+              <tr><td colspan="6" class="empty-state">Cargando censo de víctimas…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="v-page-info"></span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="v-prev">Anterior</button>
+            <button class="btn btn-sm" id="v-next">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: LUGARES DE MEMORIA ================= -->
+    <section class="view-panel" id="panel-lugares">
+      <div class="table-view">
+        <div class="table-toolbar">
+          <input class="input search-wide" id="mp-query" type="search" placeholder="Filtrar Lugares de Memoria por título, municipio o comunidad…">
+          <span class="muted" id="mp-count" style="margin-left:auto; font-size:13px;"></span>
+        </div>
+        <div class="table-scroll">
+          <div class="cards-grid" id="mp-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= MODAL (Víctima / Imagen / Lugar) ================= -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <div>
+          <div id="modal-kicker" class="mono muted"></div>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button class="drawer-close" id="modal-close" title="Cerrar">&times;</button>
+      </div>
+      <div class="drawer-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="assets/fosas.js"></script>
+</body>
+</html>

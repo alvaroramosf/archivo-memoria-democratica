@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-12",
+  "capture_date": "2026-12-12",
+  "source_institution": "Ministerio de Política Territorial y Memoria Democrática (Gobierno de España)",
+  "mapa_fosas": {
+    "graves_total": 6188,
+    "graves_geolocated": 6187,
+    "victims_total": 71136,
+    "memory_places_total": 54,
+    "interventions_total": 109,
+    "documents_total": 443,
+    "images_total": 690,
+    "audiovisuals_total": 677,
+    "shards": 32
+  },
+  "cuelgamuros": {
+    "wacz_bytes": 44026227,
+    "pdfs_count": 4,
+    "videos_count": 286,
+    "videos_total_bytes": 44095184843
+  }
+}

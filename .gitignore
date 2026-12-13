@@ -1,0 +1,15 @@
+# Volcados crudos y archivos pesados (56 GB — no subir a Git)
+/data/
+/recon/
+
+# Symlinks locales a los archivos multimedia pesados (14 GB + 41 GB)
+site/media
+site/cuelgamuros/videos
+
+# Python / OS / editores
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.swp
